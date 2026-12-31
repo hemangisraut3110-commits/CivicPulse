@@ -1,0 +1,13 @@
+services:
+  - type: web
+    name: civicpulse-pro
+    runtime: docker
+    plan: starter
+    healthCheckPath: /api/health
+    disk:
+      name: civicpulse-data
+      mountPath: /app/persistent
+      sizeGB: 1
+    envVars:
+      - key: DATABASE_PATH
+        value: /app/persistent/civicpulse.db
